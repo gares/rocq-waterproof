@@ -337,7 +337,7 @@ let find_applied_relation ?(loc: Loc.t option) (env: Environ.env) sigma c left2r
       )
 
 let fill_rewrite_tab (env: Environ.env) (sigma: Evd.evar_map) (rule : raw_rew_rule) (rewrite_database: rewrite_db): rewrite_db =
-  let to_rew_rule ({CAst.loc;v=(c,b)}: raw_rew_rule): rew_rule =
+  let to_rew_rule ({CAst.loc;v=(c,b);_}: raw_rew_rule): rew_rule =
     let info = find_applied_relation ?loc env sigma c b in
     let pat = EConstr.Unsafe.to_constr info.hyp_pat in
     let uid = fresh_key () in {
